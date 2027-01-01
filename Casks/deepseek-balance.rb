@@ -19,9 +19,15 @@ cask "deepseek-balance" do
 
   uninstall quit: "com.kmaryanski.deepseekapibalance"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/DeepSeekBalance.app"]
+  end
+
   caveats <<~EOS
-    DeepSeek API Balance is ad-hoc signed and not notarized. On first launch macOS
-    may block it: open System Settings -> Privacy & Security and click "Open Anyway".
+    DeepSeek API Balance is ad-hoc signed and not notarized. This cask clears the
+    quarantine flag so it launches without a Gatekeeper prompt. If macOS still blocks
+    it, allow DeepSeekBalance in System Settings -> Privacy & Security -> Open Anyway.
     Homebrew 7 also needs this tap trusted once: brew trust kmaryanski/tap
   EOS
 
