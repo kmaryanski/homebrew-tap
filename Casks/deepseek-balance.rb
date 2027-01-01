@@ -20,7 +20,7 @@ cask "deepseek-balance" do
   uninstall quit: "com.kmaryanski.deepseekapibalance"
 
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "DeepSeekBalance.app"], base: :appdir
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/DeepSeekBalance.app"]
   end
 
   caveats <<~EOS
