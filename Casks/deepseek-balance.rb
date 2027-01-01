@@ -1,6 +1,6 @@
 cask "deepseek-balance" do
-  version "1.0.0"
-  sha256 "566ed1096095ff5c2b677cc1abbd11ed60a1f9e527119bf659d049c370c3eb4e"
+  version "1.0.1"
+  sha256 "0f856a95c72898b1538a6c1ae0e8a28201fcdae76190f87a8665753e839aeab5"
 
   url "https://github.com/kmaryanski/deepseek-balance-releases/releases/download/v#{version}/DeepSeekBalance-#{version}.zip"
   name "DeepSeek API Balance"
