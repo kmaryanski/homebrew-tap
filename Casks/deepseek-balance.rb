@@ -1,6 +1,6 @@
 cask "deepseek-balance" do
-  version "1.0.1"
-  sha256 "0f856a95c72898b1538a6c1ae0e8a28201fcdae76190f87a8665753e839aeab5"
+  version "1.0.2"
+  sha256 "f18b78fc0a8a94439d9af29cbad43a20b7adade64483cf150c50b2c4bef9d54e"
 
   url "https://github.com/kmaryanski/deepseek-balance-releases/releases/download/v#{version}/DeepSeekBalance-#{version}.zip"
   name "DeepSeek API Balance"
@@ -17,7 +17,7 @@ cask "deepseek-balance" do
 
   app "DeepSeekBalance.app"
 
-  uninstall quit: "com.kmaryanski.deepseekapibalance"
+  uninstall quit: "com.kmaryanski.deepseekapibalance2"
 
   postflight_steps do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/DeepSeekBalance.app"]
@@ -32,6 +32,10 @@ cask "deepseek-balance" do
 
   zap trash: [
     "~/Library/Application Support/DeepSeekBalance",
+    "~/Library/Caches/com.kmaryanski.deepseekapibalance2",
+    "~/Library/HTTPStorages/com.kmaryanski.deepseekapibalance2",
+    "~/Library/Preferences/com.kmaryanski.deepseekapibalance2.plist",
+    "~/Library/Saved Application State/com.kmaryanski.deepseekapibalance2.savedState",
     "~/Library/Caches/com.kmaryanski.deepseekapibalance",
     "~/Library/HTTPStorages/com.kmaryanski.deepseekapibalance",
     "~/Library/Preferences/com.kmaryanski.deepseekapibalance.plist",
