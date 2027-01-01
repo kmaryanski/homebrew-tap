@@ -19,6 +19,12 @@ cask "deepseek-balance" do
 
   uninstall quit: "com.kmaryanski.deepseekapibalance"
 
+  caveats <<~EOS
+    DeepSeek API Balance is ad-hoc signed and not notarized. On first launch macOS
+    may block it: open System Settings -> Privacy & Security and click "Open Anyway".
+    Homebrew 7 also needs this tap trusted once: brew trust kmaryanski/tap
+  EOS
+
   zap trash: [
     "~/Library/Application Support/DeepSeekBalance",
     "~/Library/Caches/com.kmaryanski.deepseekapibalance",
