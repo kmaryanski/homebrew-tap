@@ -11,8 +11,8 @@ brew install --cask deepseek-balance
 Menu bar app that monitors your DeepSeek API balance. macOS 13+, Apple Silicon.
 
 Homebrew 7 asks you to trust third-party taps once. The app is ad-hoc signed and not notarized;
-Homebrew quarantines downloaded apps, so on **first launch** open
-**System Settings → Privacy & Security** and click **Open Anyway** for DeepSeekBalance.
+the cask clears the quarantine flag after installation, so it launches without a Gatekeeper prompt.
+If macOS still blocks it, allow DeepSeekBalance in **System Settings → Privacy & Security**.
 
 ```sh
 brew upgrade --cask deepseek-balance    # update
